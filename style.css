@@ -1,3 +1,4 @@
+
 /* ==================================================
    COLORING FAIRIES
    Modern Coloring Book Storefront
@@ -26,7 +27,7 @@
    20. Product buttons
    21. Hover effects
    22. Footer
-   23. Enlarged image preview
+   23. Enlarged image preview and Amazon button
    24. Laptop responsiveness
    25. Tablet responsiveness
    26. Mobile responsiveness
@@ -180,9 +181,6 @@ a:focus-visible {
 
 /* ==================================================
    03. MAIN CONTAINER
-
-   Controls the maximum width of the collection.
-   The hero banner remains full-width.
 ================================================== */
 
 .container {
@@ -234,10 +232,10 @@ a:focus-visible {
 
    MOBILE IMAGE:
    hero-mobile.webp
-   1200 x 800 pixels
+   1200 x 400 pixels
 
-   The HTML automatically selects the mobile
-   image on screens 650px wide or smaller.
+   Mobile banner appears on screens
+   650px wide or smaller.
 
    No cropping.
    No stretching.
@@ -320,9 +318,6 @@ a:focus-visible {
    Laptop:  4 books per row
    Tablet:  3 books per row
    Mobile:  2 books per row
-
-   Larger cards give the book artwork
-   more prominence.
 ================================================== */
 
 .product-grid {
@@ -410,9 +405,6 @@ a:focus-visible {
 
 /* ==================================================
    10. PRODUCT BACKDROP COLORS
-
-   Select a backdrop color inside the book
-   database in Section 06 of index.html.
 
    Available colors:
 
@@ -554,13 +546,6 @@ a:focus-visible {
 
 /* ==================================================
    12. BOOK COVERS AND SAMPLE PAGES
-
-   Larger book display area.
-
-   Covers retain their dimensional appearance.
-
-   Sample pages appear flat and larger,
-   without the platform underneath.
 ================================================== */
 
 .product-image-button {
@@ -1081,11 +1066,7 @@ a:focus-visible {
 }
 
 
-/* AMAZON AFFILIATE DISCLOSURE
-
-   Smaller and more subtle than the
-   main footer information.
-*/
+/* AMAZON AFFILIATE DISCLOSURE */
 
 .footer-inner .affiliate-disclosure {
     margin-top: 5px;
@@ -1209,8 +1190,8 @@ a:focus-visible {
     align-items: center;
     justify-content: center;
     min-height: 200px;
-    height: min(65vh, 680px);
-    height: min(65dvh, 680px);
+    height: min(60vh, 680px);
+    height: min(60dvh, 680px);
     padding: 20px 55px;
     border-radius: 15px;
 
@@ -1318,6 +1299,42 @@ a:focus-visible {
 
 
 /* ==================================================
+   AMAZON BUTTON INSIDE ENLARGED PREVIEW
+
+   Automatically uses the same Amazon link
+   as the corresponding coloring book card.
+
+   Hidden when no Amazon link is provided.
+================================================== */
+
+.preview-purchase {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 0 5px;
+}
+
+.preview-amazon-button {
+    position: relative;
+    justify-content: center;
+    width: 100%;
+    max-width: 260px;
+    min-height: 44px;
+    padding: 12px 38px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.preview-amazon-button span {
+    position: absolute;
+    right: 15px;
+    font-size: 17px;
+}
+
+
+/* ==================================================
    24. LAPTOP RESPONSIVENESS
 
    Four coloring books per row.
@@ -1374,8 +1391,9 @@ a:focus-visible {
 
    Two coloring books per row.
 
-   The separate mobile hero image appears
-   automatically at this screen width.
+   Mobile banner:
+   hero-mobile.webp
+   1200 x 400 pixels
 ================================================== */
 
 @media (max-width: 650px) {
@@ -1615,8 +1633,8 @@ a:focus-visible {
     }
 
     .preview-image-area {
-        height: 65vh;
-        height: 65dvh;
+        height: 58vh;
+        height: 58dvh;
         padding: 12px 33px;
         border-radius: 10px;
     }
@@ -1633,6 +1651,27 @@ a:focus-visible {
 
     .preview-next {
         right: 3px;
+    }
+
+
+    /* MOBILE PREVIEW AMAZON BUTTON */
+
+    .preview-purchase {
+        padding: 8px 0 5px;
+    }
+
+    .preview-amazon-button {
+        width: 100%;
+        max-width: 260px;
+        min-height: 44px;
+        padding: 12px 35px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    .preview-amazon-button span {
+        right: 14px;
+        font-size: 16px;
     }
 
 }
@@ -1660,6 +1699,11 @@ a:focus-visible {
     .product-link {
         padding-inline: 7px;
         font-size: 9px;
+    }
+
+    .preview-amazon-button {
+        padding-inline: 35px;
+        font-size: 13px;
     }
 
 }
@@ -1697,8 +1741,8 @@ a:focus-visible {
 @media (max-height: 500px) and (orientation: landscape) {
 
     .preview-image-area {
-        height: 55vh;
-        height: 55dvh;
+        height: 50vh;
+        height: 50dvh;
         min-height: 120px;
     }
 
@@ -1712,6 +1756,14 @@ a:focus-visible {
 
     .preview-bottom {
         padding-top: 5px;
+    }
+
+    .preview-purchase {
+        padding-top: 5px;
+    }
+
+    .preview-amazon-button {
+        min-height: 40px;
     }
 
 }
