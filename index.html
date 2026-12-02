@@ -1,6 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -22,6 +24,7 @@
     <!-- MAIN STYLESHEET -->
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
@@ -49,8 +52,6 @@
 
              Mobile banner automatically appears
              on screens 650px wide or smaller.
-
-             Keep both images in the main folder.
         ======================================= -->
 
         <section class="collection-intro"
@@ -78,9 +79,6 @@
 
         <!-- ======================================
              03. COLORING BOOK COLLECTION
-
-             Books are automatically generated
-             from the database in Section 06.
         ======================================= -->
 
         <section class="collection-section"
@@ -198,6 +196,25 @@
 
                 <span id="previewLabel"></span>
 
+                <!-- AMAZON BUTTON IN PREVIEW -->
+
+                <div class="preview-purchase"
+                     id="previewPurchase"
+                     hidden>
+
+                    <a class="product-link preview-amazon-button"
+                       id="previewAmazonLink"
+                       target="_blank"
+                       rel="noopener noreferrer sponsored">
+
+                        Amazon
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
             </div>
 
         </div>
@@ -270,10 +287,15 @@
 
            link: ""
 
-           The Amazon button automatically appears
+           Both Amazon buttons automatically appear
            when a valid HTTP or HTTPS link is added.
 
-           Leave empty to hide the Amazon button.
+           One button appears on the product card.
+           One button appears in the enlarged preview.
+
+           You only need to enter the link once.
+
+           Leave empty to hide both Amazon buttons.
 
            All images are in the main folder.
            Do not add images/ before filenames.
@@ -379,6 +401,12 @@
 
         const previewFallback =
             document.getElementById("previewFallback");
+
+        const previewPurchase =
+            document.getElementById("previewPurchase");
+
+        const previewAmazonLink =
+            document.getElementById("previewAmazonLink");
 
         const productSlides = new Map();
 
@@ -976,6 +1004,32 @@
 
                 `).join("");
 
+            /* AUTOMATIC AMAZON PREVIEW BUTTON */
+
+            const purchaseLink =
+                getPurchaseLink(product.link);
+
+            if (purchaseLink) {
+
+                previewAmazonLink.href = purchaseLink;
+
+                previewAmazonLink.setAttribute(
+                    "aria-label",
+                    `Buy ${product.title} on Amazon`
+                );
+
+                previewPurchase.hidden = false;
+
+            } else {
+
+                previewPurchase.hidden = true;
+
+                previewAmazonLink.removeAttribute("href");
+
+                previewAmazonLink.removeAttribute("aria-label");
+
+            }
+
         }
 
         previewImage.onerror = function () {
@@ -1078,6 +1132,10 @@
             }
 
             activePreviewProduct = null;
+
+            previewPurchase.hidden = true;
+
+            previewAmazonLink.removeAttribute("href");
 
             if (lastFocusedElement) {
 
