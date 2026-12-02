@@ -1,18 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Coloring Fairies | Coloring Books</title>
 
-    <meta name="description"
-          content="Explore the magical Coloring Fairies coloring book collection and discover beautiful illustrations to bring to life.">
+    <meta name="description" content="Explore the magical Coloring Fairies coloring book collection and discover beautiful illustrations to bring to life.">
 
     <meta name="theme-color" content="#c026f5">
 
@@ -20,126 +14,73 @@
 
     <!-- GOOGLE FONTS -->
 
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- MAIN STYLESHEET -->
 
     <link rel="stylesheet" href="style.css">
-
-    <!-- PRODUCT PRICE STYLING -->
-
-    <style>
-
-        .product-price {
-
-            display: block;
-
-            margin-bottom: 14px;
-
-            color: var(--text);
-
-            font-family: var(--font-heading);
-
-            font-size: 24px;
-
-            font-weight: 800;
-
-            line-height: 1.2;
-
-            letter-spacing: -0.5px;
-
-        }
-
-        @media (max-width: 650px) {
-
-            .product-price {
-
-                font-size: 21px;
-
-                margin-bottom: 12px;
-
-            }
-
-        }
-
-    </style>
-
 </head>
 
 <body>
 
-
     <!-- ==========================================
          01. ANNOUNCEMENT BAR
-
-         Change the text below to update the
-         announcement at the top of the website.
-
-         The hero image connects directly to
-         this strip without a separate header.
     =========================================== -->
 
     <div class="announcement-bar">
-
         <span>✦</span>
-
-        A little magic in every page
-
+        Making the world a little more colorful.
         <span>✦</span>
-
     </div>
 
-
     <main>
-
 
         <!-- ======================================
              02. HERO BANNER
 
-             Filename: hero.webp
+             Desktop: hero.webp
+             Dimensions: 1920 x 350 pixels
 
-             Recommended size: 1920 x 350 pixels.
+             Mobile: hero-mobile.webp
+             Dimensions: 1200 x 400 pixels
 
-             Keep the image in the same folder
-             as index.html and style.css.
+             Mobile banner automatically appears
+             on screens 650px wide or smaller.
 
-             No additional text.
-             No overlay.
-             No cropping.
-             No stretching.
-             No surrounding white space.
+             Keep both images in the main folder.
         ======================================= -->
 
         <section class="collection-intro"
                  aria-label="Coloring Fairies banner">
 
-            <img class="hero-image"
-                 src="hero.webp"
-                 alt="Coloring Fairies - Find your next coloring adventure"
-                 width="1920"
-                 height="350"
-                 fetchpriority="high">
+            <picture>
+
+                <source
+                    media="(max-width: 650px)"
+                    srcset="hero-mobile.webp"
+                    width="1200"
+                    height="400">
+
+                <img
+                    class="hero-image"
+                    src="hero.webp"
+                    alt="Coloring Fairies - Find your next coloring adventure"
+                    width="1920"
+                    height="350"
+                    fetchpriority="high">
+
+            </picture>
 
         </section>
-
 
         <!-- ======================================
              03. COLORING BOOK COLLECTION
 
-             All coloring books are automatically
-             generated from the book database.
-
-             To add books, scroll down to Section 06.
-
-             Do not manually add book cards here.
+             Books are automatically generated
+             from the database in Section 06.
         ======================================= -->
 
         <section class="collection-section"
@@ -151,25 +92,18 @@
                 <div class="collection-heading">
 
                     <h2 id="collectionTitle">
-
                         The collection<span>.</span>
-
                     </h2>
 
                 </div>
 
                 <div class="product-grid"
                      id="productGrid">
-
-                    <!-- Books appear automatically -->
-
                 </div>
 
                 <noscript>
-
                     Please enable JavaScript to view
                     the coloring book collection.
-
                 </noscript>
 
             </div>
@@ -178,11 +112,8 @@
 
     </main>
 
-
     <!-- ==========================================
          04. WEBSITE FOOTER
-
-         The copyright year updates automatically.
     =========================================== -->
 
     <footer class="site-footer">
@@ -191,37 +122,24 @@
 
             <a href="index.html"
                class="footer-brand">
-
                 ✦ coloringfairies.
-
             </a>
 
             <p>
-
                 © <span id="currentYear"></span>
                 Coloring Fairies. All rights reserved.
-
             </p>
 
             <p class="affiliate-disclosure">
-
                 As an Amazon Associate I earn from qualifying purchases.
-
             </p>
 
         </div>
 
     </footer>
 
-
     <!-- ==========================================
          05. ENLARGED BOOK PREVIEW
-
-         Opens when visitors click a book image
-         or the Preview Pages button.
-
-         No editing is needed in this section
-         when adding new coloring books.
     =========================================== -->
 
     <dialog class="preview-modal"
@@ -233,19 +151,14 @@
             <div class="preview-header">
 
                 <div>
-
                     <h2 id="previewTitle"></h2>
-
                     <p id="previewCounter"></p>
-
                 </div>
 
                 <button class="preview-close"
                         id="previewClose"
                         aria-label="Close preview">
-
                     &times;
-
                 </button>
 
             </div>
@@ -256,9 +169,7 @@
                 <button class="preview-arrow preview-prev"
                         id="previewPrev"
                         aria-label="Previous image">
-
                     &#10094;
-
                 </button>
 
                 <img id="previewImage"
@@ -268,17 +179,13 @@
                 <span id="previewFallback"
                       class="preview-fallback"
                       hidden>
-
                     Image coming soon
-
                 </span>
 
                 <button class="preview-arrow preview-next"
                         id="previewNext"
                         aria-label="Next image">
-
                     &#10095;
-
                 </button>
 
             </div>
@@ -286,7 +193,8 @@
             <div class="preview-bottom">
 
                 <div class="preview-dots"
-                     id="previewDots"></div>
+                     id="previewDots">
+                </div>
 
                 <span id="previewLabel"></span>
 
@@ -296,9 +204,7 @@
 
     </dialog>
 
-
     <script>
-
 
         /* ==========================================
            06. COLORING BOOK DATABASE
@@ -309,8 +215,8 @@
 
            HOW TO ADD A COLORING BOOK:
 
-           1. Upload the cover and two sample pages
-              into your main Coloring Fairies folder.
+           1. Upload the cover and sample pages
+              into your main website folder.
 
            2. Copy an existing book entry.
 
@@ -319,50 +225,15 @@
            4. Change the ID, title, price, color,
               badge, image filenames and Amazon link.
 
-           5. Make sure every book has a unique ID.
+           5. Every book must have a unique ID.
 
            6. Separate book entries with a comma.
-
 
            IMAGE ORDER:
 
            First image  = Book cover
            Second image = Sample page 1
            Third image  = Sample page 2
-
-
-           RECOMMENDED FILE NAMING:
-
-           bookname.webp
-           bookname-page-1.webp
-           bookname-page-2.webp
-
-
-           BOOK PRICES:
-
-           price: "$9.99"
-
-           Enter your established retail/list price.
-           Leave empty to hide the price.
-
-           This is not a live Amazon price.
-           Follow applicable Amazon affiliate rules.
-
-
-           AMAZON PURCHASE LINKS:
-
-           Paste your Amazon link between the
-           quotation marks in the link field.
-
-           Example:
-
-           link: "YOUR AMAZON LINK HERE"
-
-           The Amazon button appears automatically
-           when a valid HTTP or HTTPS link is added.
-
-           Leave empty to hide the Amazon button.
-
 
            AVAILABLE BACKDROP COLORS:
 
@@ -374,7 +245,6 @@
            yellow
            lavender
 
-
            OPTIONAL BADGES:
 
            badge: "New"
@@ -384,20 +254,35 @@
 
            Leave empty to hide the badge.
 
+           BOOK PRICE:
 
-           IMPORTANT:
+           price: "$13.35"
 
-           All images are in the same folder.
+           Enter your established retail/list price.
+           This is not a live Amazon price.
+           Follow applicable Amazon affiliate rules.
 
+           Leave empty to hide the price.
+
+           AMAZON PURCHASE LINK:
+
+           Paste your Amazon link inside:
+
+           link: ""
+
+           The Amazon button automatically appears
+           when a valid HTTP or HTTPS link is added.
+
+           Leave empty to hide the Amazon button.
+
+           All images are in the main folder.
            Do not add images/ before filenames.
 
            Books appear in the same order as
            they are listed below.
         =========================================== */
 
-
         const products = [
-
 
             /* --------------------------------------
                COLORING BOOK 001
@@ -409,30 +294,24 @@
 
                 title: "Random Coloring Book",
 
-                price: "$9.99",
+                price: "$13.35",
 
                 color: "pink",
 
                 badge: "",
 
                 images: [
-
                     "randomcoloringbook.webp",
-
                     "randomcoloringbook-page-1.webp",
-
                     "randomcoloringbook-page-2.webp"
-
                 ],
 
-                link: ""
+                link: "https://www.amazon.com/dp/B0HTH5TY5L"
             },
-
 
             /* --------------------------------------
                ADD NEW COLORING BOOKS BELOW THIS LINE
             --------------------------------------- */
-
 
             /*
             {
@@ -440,26 +319,21 @@
 
                 title: "New Coloring Book Title",
 
-                price: "$9.99",
+                price: "$13.35",
 
                 color: "lavender",
 
                 badge: "",
 
                 images: [
-
                     "new-coloring-book.webp",
-
                     "new-coloring-book-page-1.webp",
-
                     "new-coloring-book-page-2.webp"
-
                 ],
 
                 link: ""
             },
             */
-
 
             /* --------------------------------------
                END OF COLORING BOOK DATABASE
@@ -472,7 +346,6 @@
             --------------------------------------- */
 
         ];
-
 
         /* ==========================================
            07. WEBSITE FUNCTIONALITY
@@ -510,13 +383,9 @@
         const productSlides = new Map();
 
         let activePreviewProduct = null;
-
         let activePreviewIndex = 0;
-
         let lastFocusedElement = null;
-
         let suppressPreviewUntil = 0;
-
 
         /* ==========================================
            08. HELPER FUNCTIONS
@@ -537,7 +406,6 @@
 
         }
 
-
         function getImageLabel(index) {
 
             return index === 0
@@ -546,7 +414,6 @@
 
         }
 
-
         function getProduct(id) {
 
             return products.find(
@@ -554,7 +421,6 @@
             );
 
         }
-
 
         function getPurchaseLink(value) {
 
@@ -568,21 +434,16 @@
                     url.protocol === "https:" ||
                     url.protocol === "http:"
                 ) {
-
                     return url.href;
-
                 }
 
             } catch (error) {
-
                 return "";
-
             }
 
             return "";
 
         }
-
 
         /* ==========================================
            09. AUTOMATIC COLORING BOOK CARDS
@@ -591,7 +452,6 @@
         function createProductCard(product) {
 
             const safeId = escapeHTML(product.id);
-
             const safeTitle = escapeHTML(product.title);
 
             const purchaseLink =
@@ -608,9 +468,7 @@
                         ${product.badge ? `
 
                             <span class="product-badge">
-
                                 ${escapeHTML(product.badge)}
-
                             </span>
 
                         ` : ""}
@@ -619,15 +477,14 @@
                              aria-hidden="true">
 
                             <span class="stage-sparkle sparkle-one">✦</span>
-
                             <span class="stage-sparkle sparkle-two">✧</span>
-
                             <span class="stage-sparkle sparkle-three">✦</span>
 
                         </div>
 
                         <div class="product-platform"
-                             aria-hidden="true"></div>
+                             aria-hidden="true">
+                        </div>
 
                         <button class="product-image-button"
                                 data-action="preview"
@@ -645,7 +502,6 @@
                                   hidden>
 
                                 <span>✦</span>
-
                                 <span>Image coming soon</span>
 
                             </span>
@@ -671,9 +527,7 @@
                         </button>
 
                         <span class="image-counter">
-
                             1 / ${product.images.length}
-
                         </span>
 
                         <button class="expand-button"
@@ -695,7 +549,6 @@
 
                     </div>
 
-
                     <div class="product-pagination">
 
                         <div class="carousel-dots">
@@ -708,7 +561,6 @@
                                         data-index="${i}"
                                         aria-label="Show ${getImageLabel(i)}"
                                         aria-pressed="${i === 0}">
-
                                 </button>
 
                             `).join("")}
@@ -724,21 +576,15 @@
 
                     </div>
 
-
                     <div class="product-info">
 
                         <span class="product-type">
-
                             Coloring Book
-
                         </span>
 
                         <h3 class="product-title">
-
                             ${safeTitle}
-
                         </h3>
-
 
                         <!-- BOOK PRICE -->
 
@@ -753,7 +599,6 @@
 
                         ` : ""}
 
-
                         <!-- PRODUCT BUTTONS -->
 
                         <div class="product-actions">
@@ -767,7 +612,6 @@
                                 <span aria-hidden="true">↗</span>
 
                             </button>
-
 
                             <!-- AMAZON PURCHASE BUTTON -->
 
@@ -797,7 +641,6 @@
 
         }
 
-
         /* ==========================================
            10. MISSING IMAGE HANDLING
         =========================================== */
@@ -812,7 +655,6 @@
             function showFallback() {
 
                 image.hidden = true;
-
                 fallback.hidden = false;
 
             }
@@ -822,7 +664,6 @@
             image.onload = function () {
 
                 image.hidden = false;
-
                 fallback.hidden = true;
 
             };
@@ -834,7 +675,6 @@
             }
 
         }
-
 
         /* ==========================================
            11. DISPLAY COLORING BOOK COLLECTION
@@ -851,7 +691,6 @@
                 .forEach(prepareImage);
 
         }
-
 
         /* ==========================================
            12. BOOK IMAGE CAROUSEL
@@ -885,7 +724,6 @@
                 card.querySelector(".image-fallback");
 
             image.hidden = false;
-
             fallback.hidden = true;
 
             image.alt =
@@ -896,7 +734,6 @@
             if (image.complete && !image.naturalWidth) {
 
                 image.hidden = true;
-
                 fallback.hidden = false;
 
             }
@@ -931,7 +768,6 @@
                 );
 
         }
-
 
         /* ==========================================
            13. PRODUCT BUTTON CONTROLS
@@ -981,9 +817,7 @@
                 case "preview":
 
                     if (Date.now() < suppressPreviewUntil) {
-
                         return;
-
                     }
 
                     openPreview(productId, currentIndex);
@@ -994,7 +828,6 @@
 
         });
 
-
         /* ==========================================
            14. MOBILE SWIPE NAVIGATION
         =========================================== */
@@ -1002,9 +835,7 @@
         function enableSwipe(element, callback) {
 
             let startX = 0;
-
             let startY = 0;
-
             let swipeTarget = null;
 
             element.addEventListener("touchstart", event => {
@@ -1012,15 +843,12 @@
                 if (event.touches.length !== 1) {
 
                     swipeTarget = null;
-
                     return;
 
                 }
 
                 startX = event.touches[0].clientX;
-
                 startY = event.touches[0].clientY;
-
                 swipeTarget = event.target;
 
             }, { passive: true });
@@ -1064,7 +892,6 @@
 
         }
 
-
         enableSwipe(productGrid, (direction, target) => {
 
             const stage = target.closest("[data-carousel]");
@@ -1083,7 +910,6 @@
 
         });
 
-
         /* ==========================================
            15. ENLARGED IMAGE PREVIEW
         =========================================== */
@@ -1095,7 +921,6 @@
             if (!activePreviewProduct) return;
 
             lastFocusedElement = document.activeElement;
-
             activePreviewIndex = index;
 
             updatePreview();
@@ -1106,19 +931,16 @@
 
         }
 
-
         function updatePreview() {
 
             if (!activePreviewProduct) return;
 
             const product = activePreviewProduct;
-
             const total = product.images.length;
 
             previewTitle.textContent = product.title;
 
             previewImage.hidden = false;
-
             previewFallback.hidden = true;
 
             previewImage.alt =
@@ -1133,7 +955,6 @@
             ) {
 
                 previewImage.hidden = true;
-
                 previewFallback.hidden = false;
 
             }
@@ -1151,31 +972,25 @@
                             data-preview-index="${index}"
                             aria-label="Show ${getImageLabel(index)}"
                             aria-pressed="${index === activePreviewIndex}">
-
                     </button>
 
                 `).join("");
 
         }
 
-
         previewImage.onerror = function () {
 
             previewImage.hidden = true;
-
             previewFallback.hidden = false;
 
         };
 
-
         previewImage.onload = function () {
 
             previewImage.hidden = false;
-
             previewFallback.hidden = true;
 
         };
-
 
         function changePreviewSlide(direction) {
 
@@ -1193,7 +1008,6 @@
             updatePreview();
 
         }
-
 
         /* ==========================================
            16. PREVIEW WINDOW CONTROLS
@@ -1273,7 +1087,6 @@
 
         });
 
-
         /* KEYBOARD NAVIGATION */
 
         document.addEventListener("keydown", event => {
@@ -1283,7 +1096,6 @@
             if (event.key === "ArrowLeft") {
 
                 event.preventDefault();
-
                 changePreviewSlide(-1);
 
             }
@@ -1291,13 +1103,11 @@
             if (event.key === "ArrowRight") {
 
                 event.preventDefault();
-
                 changePreviewSlide(1);
 
             }
 
         });
-
 
         /* FULL-SCREEN MOBILE SWIPE */
 
@@ -1305,7 +1115,6 @@
             document.getElementById("previewImageArea"),
             direction => changePreviewSlide(direction)
         );
-
 
         /* ==========================================
            17. INITIALIZE WEBSITE
@@ -1316,9 +1125,7 @@
 
         renderProducts();
 
-
     </script>
 
 </body>
-
 </html>
